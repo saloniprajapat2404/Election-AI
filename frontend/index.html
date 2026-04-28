@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Mentor AI</title>
+    <meta name="description" content="Intelligent Civic Guidance System. Learn, simulate, and prepare for voting with AI.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for premium look -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="view active">
+        <div class="landing-content">
+            <div class="badge">AI-Powered Civic Assistant</div>
+            <h1 class="headline">Intelligent Civic<br>Guidance System.</h1>
+            <p class="subtitle">Navigate the democratic process with an AI mentor. Learn, simulate real scenarios, check eligibility, and test your knowledge interactively.</p>
+            <button id="start-journey-btn" class="primary-btn pulse-anim">
+                Start Your Voting Journey <i class="ph ph-arrow-right"></i>
+            </button>
+        </div>
+        <div class="glow-bg"></div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="view">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="ph-fill ph-check-circle"></i> ElectionMentor.ai
+            </div>
+            
+            <div class="nav-section">
+                <h3>Modes</h3>
+                <nav id="mode-nav">
+                    <button class="nav-btn active" data-mode="Learn"><i class="ph ph-book-open"></i> Learn</button>
+                    <button class="nav-btn" data-mode="Guided Voting"><i class="ph ph-map-trifold"></i> Guided Voting</button>
+                    <button class="nav-btn" data-mode="Eligibility"><i class="ph ph-user-check"></i> Eligibility Check</button>
+                    <button class="nav-btn" data-mode="Quiz"><i class="ph ph-question"></i> Quiz</button>
+                    <button class="nav-btn" data-mode="Simulation"><i class="ph ph-virtual-reality"></i> Simulation</button>
+                </nav>
+            </div>
+
+            <div class="nav-section mt-auto">
+                <h3>My Progress</h3>
+                <div class="progress-container">
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span id="progress-text">0% Completed</span>
+                        <span id="score-text">Score: 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="restart-btn" class="secondary-btn"><i class="ph ph-arrows-clockwise"></i> Restart Journey</button>
+                <button id="logout-btn" class="secondary-btn" style="margin-top: 0.5rem; color: #ef4444; border-color: rgba(239, 68, 68, 0.3);"><i class="ph ph-sign-out"></i> Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <div>
+                    <h2 id="current-mode-title">Learn Mode</h2>
+                    <p id="current-mode-desc">Step-by-step election explanation.</p>
+                </div>
+                <div class="user-info" style="display: flex; align-items: center; gap: 1rem;">
+                    <span id="hello-user-text" style="font-weight: 500; color: var(--accent);"></span>
+                    <div class="user-profile" title="Edit Profile">
+                        <i class="ph ph-user"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="chat-history" id="chat-history">
+                <!-- Chat messages will be injected here -->
+            </div>
+
+            <div class="chat-input-area">
+                <div class="quick-actions" id="quick-actions">
+                    <!-- Quick action buttons injected dynamically -->
+                </div>
+                
+                <form id="chat-form" class="input-form">
+                    <button type="button" id="mic-btn" class="icon-btn secondary-icon" title="Voice Input"><i class="ph ph-microphone"></i></button>
+                    <input type="text" id="chat-input" placeholder="Type or speak your message..." autocomplete="off">
+                    <button type="submit" id="send-btn" class="icon-btn"><i class="ph ph-paper-plane-right"></i></button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Auth Modal (Login / Signup) -->
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="auth-title">Sign Up</h2>
+                <button id="close-auth-btn" class="icon-btn secondary-icon"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="auth-form">
+                    <div class="input-group" id="group-username">
+                        <label for="auth-username">Username</label>
+                        <input type="text" id="auth-username" required autocomplete="off">
+                    </div>
+                    <div class="input-group" id="group-email">
+                        <label for="auth-email">Email</label>
+                        <input type="email" id="auth-email" required autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <label for="auth-password">Password</label>
+                        <input type="password" id="auth-password" required>
+                    </div>
+                    <div class="input-group" id="group-confirm">
+                        <label for="auth-confirm">Confirm Password</label>
+                        <input type="password" id="auth-confirm">
+                    </div>
+                    <p id="auth-error" style="color: #ef4444; font-size: 0.875rem; margin-bottom: 1rem; display: none;"></p>
+                    <button type="submit" id="auth-submit-btn" class="primary-btn" style="width: 100%;">Create Account</button>
+                    
+                    <p id="auth-switch-text" style="text-align: center; margin-top: 1.5rem; font-size: 0.875rem; color: var(--text-muted);">
+                        Already have an account? <span id="auth-switch-link" style="color: var(--primary); cursor: pointer; font-weight: 500;">Login here</span>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div id="profile-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>User Profile</h2>
+                <button id="close-modal-btn" class="icon-btn secondary-icon"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Enter your details to get a personalized election guidance experience.</p>
+                <div class="input-group">
+                    <label for="user-name">Your Name</label>
+                    <input type="text" id="user-name" placeholder="e.g. Rahul" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="user-age">Your Age</label>
+                    <input type="number" id="user-age" placeholder="e.g. 21" min="1" max="120">
+                </div>
+                <button id="save-profile-btn" class="primary-btn" style="width: 100%; margin-top: 1rem;">Save Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
