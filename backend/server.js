@@ -74,16 +74,33 @@ app.post('/api/chat', async (req, res) => {
 
         const result = await chat.sendMessage(message);
         const responseText = result.response.text();
-        
+        console.log('Gemini API raw response:', responseText); // Debug Gemini response
+
         let jsonResponse;
         try {
             jsonResponse = JSON.parse(responseText);
         } catch(e) {
-             // Fallback if parsing fails
-             jsonResponse = {
-                 reply: responseText,
-                 suggestedActions: ["Continue"]
-             };
+            // Fallback if parsing fails
+            jsonResponse = {
+                reply: typeof responseText === 'string' && responseText.trim() ? responseText : 'Sorry, I could not process your request at this time.',
+                suggestedActions: ["Continue"],
+                scoreChange: 0,
+                moduleCompleted: false
+            };
+        }
+
+        // Always send a valid JSON object
+        if (!jsonResponse.reply) {
+            jsonResponse.reply = 'Sorry, I could not process your request at this time.';
+        }
+        if (!Array.isArray(jsonResponse.suggestedActions)) {
+            jsonResponse.suggestedActions = ["Continue"];
+        }
+        if (typeof jsonResponse.scoreChange !== 'number') {
+            jsonResponse.scoreChange = 0;
+        }
+        if (typeof jsonResponse.moduleCompleted !== 'boolean') {
+            jsonResponse.moduleCompleted = false;
         }
 
         res.json(jsonResponse);

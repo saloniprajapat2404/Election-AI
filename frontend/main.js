@@ -474,17 +474,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if(!isHidden) removeTypingIndicator();
 
-            if(!response.ok) {
-                let errorMsg = 'Network error';
-                try {
-                    const errData = await response.json();
-                    if(errData.error) errorMsg = errData.error;
-                } catch(e) {}
-                throw new Error(errorMsg);
+            let data = null;
+            let errorMsg = 'Network error';
+            try {
+                if (!response.ok) {
+                    try {
+                        const errData = await response.json();
+                        if (errData && errData.error) errorMsg = errData.error;
+                    } catch (e) {}
+                    throw new Error(errorMsg);
+                }
+                data = await response.json();
+            } catch (e) {
+                throw new Error('Invalid or empty response from server. Please try again later.');
             }
 
-            const data = await response.json();
-            
+            if (!data || !data.reply) {
+                throw new Error('Server did not return a valid reply.');
+            }
+
             // Append both user and model to history state ONLY on success to preserve alternating sequence
             conversationHistory.push({ role: 'user', parts: [{ text: message }] });
             conversationHistory.push({ role: 'model', parts: [{ text: data.reply }] });
